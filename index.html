@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kadwaay — портфолио графического дизайнера. Айдентика, упаковка и изображения для брендов.">
+  <title>Kadwaay</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="portfolio.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <a class="wordmark" href="/">Kadwaay</a>
+    <nav class="navigation navigation-inline" aria-label="Навигация" data-label-en="Navigation">
+      <a href="/" aria-current="location" data-en="Work">Работы</a>
+      <a href="/social-media.html" data-en="Social media management">Ведение соцсетей</a>
+      <a href="/about.html" data-en="About">Обо мне</a>
+      <a href="/contacts.html" data-en="Contact">Контакты</a>
+    </nav>
+    <div class="languages" aria-label="Язык" data-label-en="Language">
+      <button type="button" data-language="ru" lang="ru" aria-pressed="true">RU</button>
+      <span aria-hidden="true"> / </span>
+      <button type="button" data-language="en" lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Меню" data-label-en="Menu"><span></span><span></span></button>
+    <nav class="navigation navigation-menu" id="navigation" aria-label="Меню сайта" data-label-en="Site menu" hidden>
+      <a href="/" aria-current="location" data-en="Work">Работы</a>
+      <a href="/social-media.html" data-en="Social media management">Ведение соцсетей</a>
+      <a href="/about.html" data-en="About">Обо мне</a>
+      <a href="/contacts.html" data-en="Contact">Контакты</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro page-inset" id="about" aria-label="Обо мне" data-label-en="About">
+      <h1 class="intro-copy">
+        <span data-en="I'm a graphic designer.">Я графический дизайнер.</span>
+        <span data-en="I design brand identities, apparel and packaging, create advertising materials, and make posters and infographics.">Разрабатываю фирменный стиль, дизайн одежды и упаковку, оформляю рекламные материалы, делаю постеры и инфографику.</span>
+        <span data-en="If you need help with social media, I can manage it for you.">Если нужна помощь с соцсетями, могу взять на себя и их ведение.</span>
+      </h1>
+      <div class="filters">
+        <div class="filter-primary">
+          <button type="button" data-filter="all" aria-pressed="true" data-en="All work">Все работы</button>
+          <button type="button" data-filter="identity" aria-pressed="false" data-en="Identity">Фирменный стиль</button>
+          <button type="button" class="desktop-filter" data-filter="logos" aria-pressed="false" data-en="Logos">Логотипы</button>
+          <button type="button" data-filter="packaging" aria-pressed="false" data-en="Packaging">Упаковка</button>
+          <button type="button" class="filter-more" aria-expanded="false" aria-controls="extra-filters"><span data-en="More">Ещё</span><img src="assets/chevron.svg" alt=""></button>
+        </div>
+        <div class="filter-extra" id="extra-filters">
+          <button type="button" class="mobile-filter" data-filter="logos" aria-pressed="false" data-en="Logos">Логотипы</button>
+          <button type="button" data-filter="marketplace" aria-pressed="false" data-en="Infographics">Инфографика</button>
+          <button type="button" data-filter="apparel" aria-pressed="false" data-en="Apparel design">Дизайн одежды</button>
+          <button type="button" data-filter="photography" aria-pressed="false" data-en="AI photography">Нейрофото</button>
+          <button type="button" data-filter="posters" aria-pressed="false" data-en="Posters">Постеры</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog page-inset" id="works" aria-labelledby="works-title">
+      <div class="catalog-bar">
+        <h2 id="works-title">Все работы</h2>
+      </div>
+      <p class="empty" hidden data-en="There are no projects in this category yet.">В этой категории пока нет проектов.</p>
+      <div class="projects"></div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <p class="footer-copy" id="social-media" data-en="Have a project in mind? Tell me a little about it.&#10;Get in touch wherever works for you, and we can talk about where to start.">Есть проект, который хотите обсудить? Расскажите немного о задаче.
+Напишите мне там, где вам удобно, и обсудим, с чего начать.</p>
+    <div class="footer-links">
+      <div class="footer-link-pair">
+        <a href="https://www.behance.net/kadway" target="_blank" rel="noopener noreferrer">Behance</a>
+        <a href="https://dprofile.ru/kadway" target="_blank" rel="noopener noreferrer">Dprofile</a>
+      </div>
+      <div class="footer-link-pair footer-messengers">
+        <a href="https://wa.me/905416402958" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="https://t.me/kadway" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </div>
+      <a class="footer-wordmark" href="/">Kadwaay</a>
+    </div>
+  </footer>
+</body>
+</html>
