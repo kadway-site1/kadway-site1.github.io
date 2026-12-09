@@ -135,7 +135,7 @@ if (caseGallery) {
   if (project) {
     title.textContent = project.caseTitle ?? project.title;
     title.dataset.en = project.caseTitle ?? project.titleEn;
-    document.title = title.textContent + ' — Kadwaay';
+    document.title = title.textContent + ' — Kadway';
     for (const copy of project.description) {
       const paragraph = document.createElement('p');
       paragraph.textContent = copy.ru;
