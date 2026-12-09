@@ -208,14 +208,34 @@ const portfolio = {
     ],
     "description": [
       {
-        "ru": "Shoyo — концепция упаковки солнцезащитной косметики. Тёплая красно-оранжевая палитра и графика расходящихся лучей связывают оформление тюбика и коробки.",
-        "en": "Shoyo is a packaging concept for sun care. A warm red-orange palette and radiating lines tie the tube and carton together."
+        "ru": "SHŌYŌ — бренд японской косметики.",
+        "en": "SHŌYŌ is a Japanese cosmetics brand."
+      },
+      {
+        "ru": "Задача: разработать дизайн упаковки для SPF-крема, который передаёт настроение солнца, его мягкость, тепло и эстетическую чистоту.",
+        "en": "The brief was to design packaging for an SPF cream that captures the softness and warmth of sunlight in a clean visual style."
+      },
+      {
+        "ru": "В основе концепции лежит образ солнца как изменчивого природного явления: его цвет и характер света меняются в зависимости от положения на небе, времени суток и состояния атмосферы. Утром это мягкие, светлые оттенки, днём — более яркие и нейтральные, а на закате — насыщенные оранжево-красные тона.",
+        "en": "The concept draws on how sunlight changes. Its colour and quality shift with the sun’s position in the sky, the time of day and atmospheric conditions. Soft, pale tones in the morning give way to brighter, more neutral light during the day and rich orange-red hues at sunset."
+      },
+      {
+        "ru": "Эта динамика света и цвета передана через градиент на упаковке: переход от светло-оранжевого к глубокому красному.",
+        "en": "A gradient on the packaging captures this shift in light and colour, moving from pale orange to deep red."
+      },
+      {
+        "ru": "Такой приём не только усиливает ассоциацию с солнечным светом, но и делает дизайн более живым и эмоциональным, сохраняя при этом его минималистичную чистоту.",
+        "en": "The gradient evokes sunlight and gives the design more warmth and energy while keeping it minimal."
+      },
+      {
+        "ru": "Также присутствуют утончённые линии, что отражают лучи солнца.",
+        "en": "Fine lines echo the sun’s rays."
       }
     ]
   },
   "childhood": {
-    "title": "Childhood",
-    "titleEn": "Childhood",
+    "title": "Caulfield",
+    "titleEn": "Caulfield",
     "category": "Дизайн одежды",
     "categoryEn": "Apparel design",
     "filters": [
@@ -290,8 +310,8 @@ const portfolio = {
     ],
     "description": [
       {
-        "ru": "Childhood — проект графики для одежды, вдохновлённый воспоминаниями о детстве. В основе принта — цветная звезда и леттеринг. В галерее показано, как принт выглядит на светлой и тёмной ткани.",
-        "en": "Childhood is an apparel graphics project inspired by childhood memories. The print combines a colourful star and lettering and is shown on both light and dark fabrics."
+        "ru": "Caulfield — бренд повседневной одежды. Для него я разработал четыре принта для футболок. В двух из них я обратился к воспоминаниям о детстве, в двух других — к образам Кавказа.",
+        "en": "Caulfield is a casualwear brand. I designed four T-shirt prints for the brand. Two draw on childhood memories, and the other two take inspiration from the Caucasus."
       }
     ]
   },
