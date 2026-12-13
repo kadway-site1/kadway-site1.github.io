@@ -327,3 +327,19 @@ button {
 @media (max-width: 350px) {
   .social-lists { grid-template-columns: minmax(0, 1fr); }
 }
+
+.case-animation { position: relative; }
+.case-animation video {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+.case-animation video.is-playing { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .case-animation video { opacity: 0 !important; }
+}
+.case-description h2 { color: #4c4c4c; font-size: inherit; margin-top: 12px; }
