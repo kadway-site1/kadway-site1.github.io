@@ -9,6 +9,46 @@ if (!location.hash && performance.getEntriesByType('navigation')[0]?.type === 'r
   }, { once: true });
 }
 
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const animationObserver = new IntersectionObserver(entries => {
+  for (const {target, isIntersecting} of entries) {
+    target.dataset.visible = String(isIntersecting);
+    updateAnimation(target);
+  }
+});
+
+function updateAnimation(video) {
+  if (reducedMotion.matches || video.dataset.visible !== 'true') {
+    video.pause();
+    return;
+  }
+
+  if (!video.hasAttribute('src')) video.src = video.dataset.src;
+  video.play().catch(() => {});
+}
+
+function animatedFigure(asset, picture, alt) {
+  const media = document.createElement('div');
+  media.className = 'case-animation';
+  const video = document.createElement('video');
+  video.width = asset.width;
+  video.height = asset.height;
+  video.dataset.src = asset.video;
+  video.preload = 'none';
+  video.muted = true;
+  video.loop = true;
+  video.playsInline = true;
+  video.setAttribute('aria-label', alt);
+  video.addEventListener('playing', () => video.classList.add('is-playing'));
+  video.addEventListener('error', () => video.classList.remove('is-playing'));
+  reducedMotion.addEventListener('change', () => {
+    updateAnimation(video);
+  });
+  media.append(picture, video);
+  animationObserver.observe(video);
+  return media;
+}
+
 function imageFigure(asset, alt, eager = false) {
   const picture = document.createElement('picture');
 
@@ -20,14 +60,27 @@ function imageFigure(asset, alt, eager = false) {
   }
 
   const image = document.createElement('img');
-  image.src = asset.src;
   image.alt = alt;
-  image.width = asset.width;
-  image.height = asset.height;
   image.loading = eager ? 'eager' : 'lazy';
   image.decoding = 'async';
+  image.width = asset.width;
+  image.height = asset.height;
+  if (asset.srcset) image.srcset = asset.srcset;
+  if (asset.fallback) {
+    image.addEventListener('error', () => {
+      image.src = asset.fallback;
+    }, { once: true });
+  }
+  image.src = asset.src;
   picture.append(image);
-  return picture;
+  return asset.video ? animatedFigure(asset, picture, alt) : picture;
+}
+
+function appendProjectCopy(container, text, tag = 'p') {
+  const element = document.createElement(tag);
+  element.textContent = text.ru;
+  element.dataset.en = text.en;
+  container.append(element);
 }
 
 function createProjectCard(slug, project, index) {
@@ -136,11 +189,10 @@ if (caseGallery) {
     title.textContent = project.caseTitle ?? project.title;
     title.dataset.en = project.caseTitle ?? project.titleEn;
     document.title = title.textContent + ' — Kadwaay';
-    for (const copy of project.description) {
-      const paragraph = document.createElement('p');
-      paragraph.textContent = copy.ru;
-      paragraph.dataset.en = copy.en;
-      description.append(paragraph);
+    for (const copy of project.description) appendProjectCopy(description, copy);
+    if (project.logoIdea) {
+      appendProjectCopy(description, project.logoIdea.heading, 'h2');
+      for (const copy of project.logoIdea.copy) appendProjectCopy(description, copy);
     }
     let frameNumber = 0;
     for (const entry of project.gallery) {
@@ -153,7 +205,7 @@ if (caseGallery) {
       }
       for (const image of frames) {
         frameNumber += 1;
-        row.append(imageFigure(image, project.title + ' · ' + frameNumber, frameNumber === 1));
+        row.append(imageFigure(image, image.alt ?? project.title + ' · ' + frameNumber, frameNumber === 1));
       }
       if (row !== caseGallery) caseGallery.append(row);
     }
